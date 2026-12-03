@@ -92,7 +92,7 @@ class UpscanInitiateConnector @Inject() (
     for {
       response     <- httpClient.post(url"${appConfig.initiateV2Url}")
                         .withBody(Json.toJson(request))
-                        .setHeader(headers.toSeq: _*)
+                        .setHeader(headers.toSeq*)
                         .execute[PreparedUpload]
       fileReference = UpscanFileReference(response.reference.value)
       postTarget    = response.uploadRequest.href
